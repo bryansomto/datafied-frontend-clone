@@ -6186,482 +6186,10 @@
                     display: none
                   }
                 }
-
-                /* ══ EARLY BIRD POPUP ══════════════════════════════════════════════════════ */
-                .eb-overlay {
-                  position: fixed;
-                  inset: 0;
-                  background: rgba(10, 16, 44, .88);
-                  backdrop-filter: blur(8px);
-                  z-index: 9999;
-                  display: flex;
-                  align-items: center;
-                  justify-content: center;
-                  padding: 16px;
-                  animation: ebFadeIn .35s ease;
-                }
-
-                .eb-overlay.eb-hidden {
-                  display: none;
-                }
-
-                @keyframes ebFadeIn {
-                  from {
-                    opacity: 0
-                  }
-
-                  to {
-                    opacity: 1
-                  }
-                }
-
-                .eb-box {
-                  background: linear-gradient(150deg, #1a2560 0%, #111c42 100%);
-                  border: 1px solid rgba(254, 153, 52, .35);
-                  border-radius: 18px;
-                  width: 100%;
-                  max-width: 500px;
-                  max-height: 96vh;
-                  overflow-y: auto;
-                  padding: 22px 24px 18px;
-                  position: relative;
-                  box-shadow: 0 40px 100px rgba(0, 0, 0, .6), 0 0 0 1px rgba(254, 153, 52, .1);
-                  animation: ebSlideUp .4s cubic-bezier(.22, 1, .36, 1);
-                }
-
-                @keyframes ebSlideUp {
-                  from {
-                    transform: translateY(30px);
-                    opacity: 0
-                  }
-
-                  to {
-                    transform: translateY(0);
-                    opacity: 1
-                  }
-                }
-
-                /* close button */
-                .eb-close {
-                  position: absolute;
-                  top: 14px;
-                  right: 16px;
-                  width: 30px;
-                  height: 30px;
-                  border-radius: 50%;
-                  background: rgba(255, 255, 255, .08);
-                  border: none;
-                  color: rgba(255, 255, 255, .55);
-                  font-size: 1rem;
-                  cursor: pointer;
-                  display: flex;
-                  align-items: center;
-                  justify-content: center;
-                  transition: background .2s, color .2s;
-                }
-
-                .eb-close:hover {
-                  background: rgba(255, 255, 255, .16);
-                  color: #fff;
-                }
-
-                /* countdown ring + number */
-                .eb-cd-wrap {
-                  display: flex;
-                  align-items: center;
-                  justify-content: center;
-                  gap: 12px;
-                  margin-bottom: 10px;
-                }
-
-                .eb-ring {
-                  position: relative;
-                  width: 56px;
-                  height: 56px;
-                  flex-shrink: 0;
-                }
-
-                .eb-ring svg {
-                  transform: rotate(-90deg);
-                }
-
-                .eb-ring-bg {
-                  fill: none;
-                  stroke: rgba(255, 255, 255, .08);
-                  stroke-width: 5;
-                }
-
-                .eb-ring-fill {
-                  fill: none;
-                  stroke: var(--orange);
-                  stroke-width: 5;
-                  stroke-linecap: round;
-                  stroke-dasharray: 152;
-                  /* 2π × 24.2 */
-                  stroke-dashoffset: 0;
-                  transition: stroke-dashoffset 1s linear;
-                }
-
-                .eb-ring-text {
-                  position: absolute;
-                  inset: 0;
-                  display: flex;
-                  flex-direction: column;
-                  align-items: center;
-                  justify-content: center;
-                }
-
-                .eb-ring-num {
-                  font-family: 'IBM Plex Mono', monospace;
-                  font-size: .78rem;
-                  font-weight: 700;
-                  color: var(--orange);
-                  line-height: 1;
-                }
-
-                .eb-ring-lbl {
-                  font-family: 'IBM Plex Mono', monospace;
-                  font-size: .48rem;
-                  color: rgba(255, 255, 255, .4);
-                  letter-spacing: .08em;
-                  text-transform: uppercase;
-                }
-
-                .eb-cd-text {
-                  text-align: left;
-                }
-
-                .eb-cd-text .eb-cd-headline {
-                  font-size: .78rem;
-                  font-weight: 700;
-                  color: rgba(255, 255, 255, .9);
-                  margin-bottom: 3px;
-                }
-
-                .eb-cd-text .eb-cd-sub {
-                  font-size: .68rem;
-                  color: rgba(255, 255, 255, .45);
-                  font-family: 'IBM Plex Mono', monospace;
-                  line-height: 1.5;
-                }
-
-                /* header */
-                .eb-badge {
-                  font-family: 'IBM Plex Mono', monospace;
-                  font-size: .62rem;
-                  letter-spacing: .18em;
-                  text-transform: uppercase;
-                  color: var(--orange);
-                  margin-bottom: 5px;
-                  display: block;
-                }
-
-                .eb-box h3 {
-                  font-size: clamp(.95rem, 3vw, 1.15rem);
-                  font-weight: 800;
-                  letter-spacing: -.03em;
-                  line-height: 1.15;
-                  margin-bottom: 5px;
-                }
-
-                .eb-box h3 em {
-                  font-style: italic;
-                  font-family: 'Playfair Display', serif;
-                  color: var(--orange);
-                }
-
-                .eb-box .eb-sub {
-                  font-size: .73rem;
-                  color: rgba(255, 255, 255, .55);
-                  line-height: 1.5;
-                  margin-bottom: 10px;
-                }
-
-                .eb-sub strong {
-                  color: var(--white);
-                }
-
-                /* discount callout */
-                .eb-discount {
-                  background: linear-gradient(135deg, rgba(254, 153, 52, .15), rgba(255, 181, 90, .08));
-                  border: 1px solid rgba(254, 153, 52, .35);
-                  border-radius: 10px;
-                  padding: 8px 14px;
-                  text-align: center;
-                  margin-bottom: 10px;
-                }
-
-                .eb-disc-lbl {
-                  font-family: 'IBM Plex Mono', monospace;
-                  font-size: .58rem;
-                  letter-spacing: .16em;
-                  text-transform: uppercase;
-                  color: rgba(255, 255, 255, .45);
-                  margin-bottom: 2px;
-                }
-
-                .eb-disc-amount {
-                  font-size: 1.25rem;
-                  font-weight: 800;
-                  color: var(--orange);
-                  line-height: 1;
-                }
-
-                .eb-disc-note {
-                  font-size: .7rem;
-                  color: rgba(255, 255, 255, .55);
-                  margin-top: 4px;
-                }
-
-                /* form fields inside popup */
-                .eb-form .form-row {
-                  display: grid;
-                  grid-template-columns: 1fr 1fr;
-                  gap: 8px;
-                  margin-bottom: 8px;
-                }
-
-                .eb-form .form-group {
-                  display: flex;
-                  flex-direction: column;
-                  gap: 5px;
-                }
-
-                .eb-form .form-group.full {
-                  grid-column: 1/-1;
-                }
-
-                .eb-form label {
-                  font-family: 'IBM Plex Mono', monospace;
-                  font-size: .6rem;
-                  letter-spacing: .14em;
-                  text-transform: uppercase;
-                  color: rgba(255, 255, 255, .4);
-                }
-
-                .eb-form input,
-                .eb-form select,
-                .eb-form textarea {
-                  background: rgba(255, 255, 255, .07);
-                  border: 1px solid rgba(255, 255, 255, .13);
-                  border-radius: var(--radius);
-                  padding: 8px 12px;
-                  color: var(--white);
-                  font-family: 'Sora', sans-serif;
-                  font-size: .82rem;
-                  outline: none;
-                  transition: border-color .2s, background .2s;
-                  width: 100%;
-                  -webkit-appearance: none;
-                }
-
-                .eb-form input::placeholder,
-                .eb-form textarea::placeholder {
-                  color: rgba(255, 255, 255, .22);
-                }
-
-                .eb-form input:focus,
-                .eb-form select:focus,
-                .eb-form textarea:focus {
-                  border-color: var(--orange);
-                  background: rgba(254, 153, 52, .07);
-                }
-
-                .eb-form select option {
-                  background: var(--navy-deep);
-                }
-
-                .eb-form textarea {
-                  resize: vertical;
-                  min-height: 46px;
-                }
-
-                /* submit */
-                .eb-submit {
-                  width: 80%;
-                  margin-top: 4px;
-                  padding: 12px;
-                  margin-left: auto;
-                  margin-right: auto;
-                  background: linear-gradient(135deg, var(--orange) 0%, var(--orange-lt) 100%);
-                  border: none;
-                  border-radius: var(--radius);
-                  color: var(--navy-deep);
-                  font-family: 'Sora', sans-serif;
-                  font-size: .84rem;
-                  font-weight: 700;
-                  cursor: pointer;
-                  box-shadow: 0 8px 28px rgba(254, 153, 52, .4);
-                  transition: transform .15s, box-shadow .2s, opacity .2s;
-                  display: flex;
-                  align-items: center;
-                  justify-content: center;
-                  gap: 8px;
-                }
-
-                .eb-submit:hover {
-                  transform: translateY(-2px);
-                  box-shadow: 0 14px 36px rgba(254, 153, 52, .55);
-                }
-
-                .eb-submit:disabled {
-                  opacity: .65;
-                  cursor: not-allowed;
-                  transform: none;
-                }
-
-                .eb-trust {
-                  text-align: center;
-                  margin-top: 6px;
-                  font-size: .6rem;
-                  color: rgba(255, 255, 255, .28);
-                  font-family: 'IBM Plex Mono', monospace;
-                }
-
-                /* expired state */
-                .eb-expired {
-                  display: none;
-                  text-align: center;
-                  padding: 12px 0 4px;
-                }
-
-                .eb-expired p {
-                  font-size: .84rem;
-                  color: rgba(255, 255, 255, .55);
-                  line-height: 1.7;
-                }
-
-                .eb-expired strong {
-                  color: var(--orange);
-                }
-
-                @media(max-width: 640px) {
-                  .eb-box {
-                    padding: 18px 16px 14px;
-                  }
-
-                  .eb-form .form-row {
-                    grid-template-columns: 1fr;
-                  }
-                }
               </style>
             </head>
 
             <body>
-
-              <!-- ══ EARLY BIRD POPUP ══════════════════════════════════════════════════ -->
-              <div class="eb-overlay" id="ebOverlay">
-                <div class="eb-box">
-
-                  <!-- Close button -->
-                  <button class="eb-close" onclick="ebClose()" aria-label="Close popup">&#10005;</button>
-
-                  <!-- Countdown ring + label -->
-                  <div class="eb-cd-wrap">
-                    <div class="eb-ring">
-                      <svg viewBox="0 0 56 56" width="56" height="56">
-                        <circle class="eb-ring-bg" cx="28" cy="28" r="24.2" />
-                        <circle class="eb-ring-fill" id="ebRingFill" cx="28" cy="28" r="24.2" />
-                      </svg>
-                      <div class="eb-ring-text">
-                        <span class="eb-ring-num" id="ebSec">03:00</span>
-                        <span class="eb-ring-lbl">left</span>
-                      </div>
-                    </div>
-                    <div class="eb-cd-text">
-                      <div class="eb-cd-headline">Offer expires in 3 minutes</div>
-                      <div class="eb-cd-sub">Popup closes automatically<br>when the timer ends</div>
-                    </div>
-                  </div>
-
-                  <!-- Header -->
-                  <span class="eb-badge">&#128260; Limited-time Early Bird Offer</span>
-                  <h3>&#128073; Register today &amp;<em> save &#8358;10,000!</em></h3>
-                  <p class="eb-sub">This discount is only available for people who register <strong>before the countdown
-                      ends.</strong> Don&#8217;t miss it.</p>
-
-                  <!-- Discount callout -->
-                  <div class="eb-discount">
-                    <div class="eb-disc-lbl">Early Bird Discount</div>
-                    <div class="eb-disc-amount">&#8358;10,000 OFF</div>
-                    <div class="eb-disc-note">Any programme - Cohort 1, June 2026</div>
-                  </div>
-
-                  <!-- Form — same fields, p- prefixed IDs -->
-                  <div id="ebFormContent" class="eb-form">
-                    <div class="form-row">
-                      <div class="form-group">
-                        <label for="p-fname">First Name</label>
-                        <input type="text" id="p-fname" placeholder="e.g. Chukwuemeka" required>
-                      </div>
-                      <div class="form-group">
-                        <label for="p-lname">Last Name</label>
-                        <input type="text" id="p-lname" placeholder="e.g. Okonkwo" required>
-                      </div>
-                    </div>
-                    <div class="form-row">
-                      <div class="form-group">
-                        <label for="p-email">Email Address</label>
-                        <input type="email" id="p-email" placeholder="you@gmail.com" required>
-                      </div>
-                      <div class="form-group">
-                        <label for="p-phone">Phone Number</label>
-                        <input type="tel" id="p-phone" placeholder="+234 801 000 0000" required>
-                      </div>
-                    </div>
-                    <div class="form-row">
-                      <div class="form-group full">
-                        <label for="p-course">Course Interest</label>
-                        <select id="p-course" required>
-                          <option value="" disabled selected>- Select a programme -</option>
-                          <option>Data Analytics - Beginners</option>
-                          <option>Data Analytics - Advanced</option>
-                          <option>Business Intelligence &amp; Visualization</option>
-                          <option>Data Science</option>
-                          <option>Data Engineering</option>
-                          <option>AI &amp; Machine Learning</option>
-                          <option>AI Automation</option>
-                          <option>Python for Data</option>
-                          <option>Not sure - help me choose</option>
-                        </select>
-                      </div>
-                    </div>
-                    <div class="form-row">
-                      <div class="form-group full">
-                        <label for="p-mode">Preferred Learning Mode</label>
-                        <select id="p-mode">
-                          <option value="" disabled selected>- Online or Physical? -</option>
-                          <option>Online (Live + Recorded)</option>
-                          <option>Physical (Abuja Campus)</option>
-                          <option>Either is fine</option>
-                        </select>
-                      </div>
-                    </div>
-                    <div class="form-row" style="margin-bottom:0">
-                      <div class="form-group full">
-                        <label for="p-message">Anything else? (optional)</label>
-                        <textarea id="p-message"
-                          placeholder="Your background, goals, or any questions&#8230;"></textarea>
-                      </div>
-                    </div>
-                    <button class="eb-submit" id="ebSubmitBtn" onclick="ebSubmit()">
-                      &#128293;&nbsp; Claim My &#8358;10,000 Discount Now &nbsp;&rarr;
-                    </button>
-                    <p class="eb-trust">&#128274; No payment now. Your info is private and never shared.</p>
-                  </div>
-
-                  <!-- Expired state -->
-                  <div class="eb-expired" id="ebExpired">
-                    <p>&#8987; The early bird offer has expired.<br>
-                      You can still register below at the standard price -<br>
-                      or <strong>call us on +234 701 362 3317</strong> to ask about current offers.</p>
-                  </div>
-
-                </div>
-              </div>
-              <!-- ══ END POPUP ════════════════════════════════════════════════════════ -->
-
-
               <!-- COUNTDOWN BANNER -->
               <div class="countdown-banner">
                 <span style="opacity:.75;margin-right:10px;">Next cohort starts</span>
@@ -6693,6 +6221,8 @@
                 <div class="nav-badge">Enrolment Open</div>
               </nav>
 
+
+
               <!-- ═══════════════════════════════════════════════════
      HERO — all content inside .hero-inner to defeat
      Astra's flex layout on direct section children
@@ -6703,6 +6233,87 @@
                   <h1>Turn Your Data<br>Ambition Into a<br><em>Real Career</em></h1>
                   <p class="hero-sub">Join thousands of Nigerians learning in-demand data skills, from absolute beginner
                     to advanced practitioner, with expert-led programmes built for the African job market.</p>
+
+                  <!-- FORM -->
+                  <section class="form-section">
+                    <div class="form-wrapper reveal">
+                      <div id="formContent">
+                        <div class="form-eyebrow">Free Consultation - No Commitment</div>
+                        <h2 class="form-title">Get Your <em>Free</em><br>Enrolment Call</h2>
+                        <p class="form-sub">Leave your details and a Datafied advisor will call you within 24 hours to
+                          walk
+                          you through the programme, fees, and your learning options.</p>
+                        <div class="form-row">
+                          <div class="form-group">
+                            <label for="fname">First Name</label>
+                            <input type="text" id="fname" placeholder="e.g. Chukwuemeka" required>
+                          </div>
+                          <div class="form-group">
+                            <label for="lname">Last Name</label>
+                            <input type="text" id="lname" placeholder="e.g. Okonkwo" required>
+                          </div>
+                        </div>
+                        <div class="form-row">
+                          <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" placeholder="you@gmail.com" required>
+                          </div>
+                          <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" placeholder="+234 801 000 0000" required>
+                          </div>
+                        </div>
+                        <div class="form-row">
+                          <div class="form-group full">
+                            <label for="course">Course Interest</label>
+                            <select id="course" required>
+                              <option value="" disabled selected>- Select a programme -</option>
+                              <option>Data Analytics - Beginners</option>
+                              <option>Data Analytics - Advanced</option>
+                              <option>Business Intelligence &amp; Visualization</option>
+                              <option>Data Science</option>
+                              <option>Data Engineering</option>
+                              <option>AI &amp; Machine Learning</option>
+                              <option>AI Automation</option>
+                              <option>Python for Data</option>
+                              <option>Not sure - help me choose</option>
+                            </select>
+                          </div>
+                        </div>
+                        <div class="form-row">
+                          <div class="form-group full">
+                            <label for="mode">Preferred Learning Mode</label>
+                            <select id="mode">
+                              <option value="" disabled selected>- Online or Physical? -</option>
+                              <option>Online (Live + Recorded)</option>
+                              <option>Physical (Abuja Campus)</option>
+                              <option>Either is fine</option>
+                            </select>
+                          </div>
+                        </div>
+                        <div class="form-row" style="margin-bottom:0">
+                          <div class="form-group full">
+                            <label for="message">Anything else? (optional)</label>
+                            <textarea id="message"
+                              placeholder="Tell us your background, goals, or any questions you have&#8230;"></textarea>
+                          </div>
+                        </div>
+                        <button class="submit-btn" onclick="handleSubmit()">
+                          Claim My Free Consultation Call
+                          <span class="btn-arrow">&rarr;</span>
+                        </button>
+                        <p class="form-trust">&#128274; Your information is private and will never be shared.</p>
+                      </div>
+                      <div class="success-state" id="successState">
+                        <div class="success-icon">&#10003;</div>
+                        <h3>You're In - We'll Call You!</h3>
+                        <p>Thank you! A Datafied advisor will reach out within 24 hours to discuss your learning
+                          journey.
+                        </p>
+                      </div>
+                    </div>
+                  </section>
+
                   <div class="hero-stats">
                     <div class="stat-item"><span class="stat-num">8</span><span class="stat-label">Programmes</span>
                     </div>
@@ -6874,84 +6485,6 @@
 
               <hr class="divider">
 
-              <!-- FORM -->
-              <section class="form-section">
-                <div class="form-wrapper reveal">
-                  <div id="formContent">
-                    <div class="form-eyebrow">Free Consultation - No Commitment</div>
-                    <h2 class="form-title">Get Your <em>Free</em><br>Enrolment Call</h2>
-                    <p class="form-sub">Leave your details and a Datafied advisor will call you within 24 hours to walk
-                      you through the programme, fees, and your learning options.</p>
-                    <div class="form-row">
-                      <div class="form-group">
-                        <label for="fname">First Name</label>
-                        <input type="text" id="fname" placeholder="e.g. Chukwuemeka" required>
-                      </div>
-                      <div class="form-group">
-                        <label for="lname">Last Name</label>
-                        <input type="text" id="lname" placeholder="e.g. Okonkwo" required>
-                      </div>
-                    </div>
-                    <div class="form-row">
-                      <div class="form-group">
-                        <label for="email">Email Address</label>
-                        <input type="email" id="email" placeholder="you@gmail.com" required>
-                      </div>
-                      <div class="form-group">
-                        <label for="phone">Phone Number</label>
-                        <input type="tel" id="phone" placeholder="+234 801 000 0000" required>
-                      </div>
-                    </div>
-                    <div class="form-row">
-                      <div class="form-group full">
-                        <label for="course">Course Interest</label>
-                        <select id="course" required>
-                          <option value="" disabled selected>- Select a programme -</option>
-                          <option>Data Analytics - Beginners</option>
-                          <option>Data Analytics - Advanced</option>
-                          <option>Business Intelligence &amp; Visualization</option>
-                          <option>Data Science</option>
-                          <option>Data Engineering</option>
-                          <option>AI &amp; Machine Learning</option>
-                          <option>AI Automation</option>
-                          <option>Python for Data</option>
-                          <option>Not sure - help me choose</option>
-                        </select>
-                      </div>
-                    </div>
-                    <div class="form-row">
-                      <div class="form-group full">
-                        <label for="mode">Preferred Learning Mode</label>
-                        <select id="mode">
-                          <option value="" disabled selected>- Online or Physical? -</option>
-                          <option>Online (Live + Recorded)</option>
-                          <option>Physical (Abuja Campus)</option>
-                          <option>Either is fine</option>
-                        </select>
-                      </div>
-                    </div>
-                    <div class="form-row" style="margin-bottom:0">
-                      <div class="form-group full">
-                        <label for="message">Anything else? (optional)</label>
-                        <textarea id="message"
-                          placeholder="Tell us your background, goals, or any questions you have&#8230;"></textarea>
-                      </div>
-                    </div>
-                    <button class="submit-btn" onclick="handleSubmit()">
-                      Claim My Free Consultation Call
-                      <span class="btn-arrow">&rarr;</span>
-                    </button>
-                    <p class="form-trust">&#128274; Your information is private and will never be shared.</p>
-                  </div>
-                  <div class="success-state" id="successState">
-                    <div class="success-icon">&#10003;</div>
-                    <h3>You're In - We'll Call You!</h3>
-                    <p>Thank you! A Datafied advisor will reach out within 24 hours to discuss your learning journey.
-                    </p>
-                  </div>
-                </div>
-              </section>
-
               <!-- PROOF STRIP -->
               <section class="proof-strip reveal">
                 <p>Why learners choose Datafied Academy</p>
@@ -7079,109 +6612,6 @@
                   el.focus();
                 }
               </script>
-
-              <script>
-                /* ══ EARLY BIRD POPUP LOGIC ══════════════════════════════════════════════ */
-                (function () {
-                  var TOTAL = 180;          // 2 minutes in seconds
-                  var GAS_URL = 'https://script.google.com/macros/s/AKfycbxNn6l13ArMVFIB2xUBaSScICEmaNih397S5dwxiT07ZozAtZgKRZx3fYu1-9CKFE1enw/exec';
-                  var THANKYOU = 'https://datafiedtech.com/thank-you/';
-                  var CIRCUMFERENCE = 2 * Math.PI * 24.2;  // ~152.1
-                  var remaining = TOTAL;
-                  var timer = null;
-
-                  var overlay = document.getElementById('ebOverlay');
-                  var ringFill = document.getElementById('ebRingFill');
-                  var secLabel = document.getElementById('ebSec');
-                  var formDiv = document.getElementById('ebFormContent');
-                  var expiredDiv = document.getElementById('ebExpired');
-
-                  // Set initial ring
-                  ringFill.style.strokeDasharray = CIRCUMFERENCE;
-                  ringFill.style.strokeDashoffset = 0;
-
-                  function pad(n) { return String(n).padStart(2, '0'); }
-
-                  function tick() {
-                    remaining--;
-                    if (remaining <= 0) {
-                      remaining = 0;
-                      clearInterval(timer);
-                      secLabel.textContent = '0:00';
-                      ringFill.style.strokeDashoffset = CIRCUMFERENCE;
-                      // hide form, show expired, auto-close after 3s
-                      formDiv.style.display = 'none';
-                      expiredDiv.style.display = 'block';
-                      setTimeout(function () { ebClose(); }, 3000);
-                      return;
-                    }
-                    var m = Math.floor(remaining / 60);
-                    var s = remaining % 60;
-                    secLabel.textContent = m + ':' + pad(s);
-                    var progress = 1 - (remaining / TOTAL);
-                    ringFill.style.strokeDashoffset = CIRCUMFERENCE * progress;
-                  }
-
-                  // Start timer immediately on page load
-                  timer = setInterval(tick, 1000);
-
-                  window.ebClose = function () {
-                    clearInterval(timer);
-                    overlay.classList.add('eb-hidden');
-                  };
-
-                  // Close on overlay click (outside box)
-                  overlay.addEventListener('click', function (e) {
-                    if (e.target === overlay) { ebClose(); }
-                  });
-
-                  window.ebSubmit = async function () {
-                    var fname = document.getElementById('p-fname').value.trim();
-                    var lname = document.getElementById('p-lname').value.trim();
-                    var email = document.getElementById('p-email').value.trim();
-                    var phone = document.getElementById('p-phone').value.trim();
-                    var course = document.getElementById('p-course').value;
-                    var mode = document.getElementById('p-mode').value;
-                    var message = document.getElementById('p-message').value.trim();
-
-                    if (!fname) { ebShake('p-fname'); return; }
-                    if (!lname) { ebShake('p-lname'); return; }
-                    if (!email || !email.includes('@')) { ebShake('p-email'); return; }
-                    if (!phone) { ebShake('p-phone'); return; }
-                    if (!course) { ebShake('p-course'); return; }
-
-                    var btn = document.getElementById('ebSubmitBtn');
-                    btn.textContent = 'Registering…';
-                    btn.disabled = true;
-
-                    try {
-                      await fetch(GAS_URL, {
-                        method: 'POST', mode: 'no-cors',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({
-                          fname: fname, lname: lname, email: email, phone: phone,
-                          course: course, mode: mode,
-                          message: message ? message + ' | Source: Early Bird Popup' : 'Source: Early Bird Popup'
-                        })
-                      });
-                    } catch (err) {
-                      // no-cors always throws — this is expected; carry on
-                    }
-                    clearInterval(timer);
-                    window.location.href = THANKYOU;
-                  };
-
-                  function ebShake(id) {
-                    var el = document.getElementById(id);
-                    if (!el) return;
-                    el.style.borderColor = '#FF5A5A';
-                    el.style.animation = 'shakeInput .35s ease';
-                    setTimeout(function () { el.style.borderColor = ''; el.style.animation = ''; }, 600);
-                    el.focus();
-                  }
-                })();
-              </script>
-
             </body>
 
             </html>
